@@ -27,7 +27,7 @@
 " | F10      | 新建标签页
 " | F11      | 非空行后间隔（加入空行）
 " | F12      | 显示非可见字符
-" | <Ctrl+c> | 快速推出 Vim（:qall!）
+" | <Ctrl+c> | 退出 Vim（:confirm qall，有未保存内容时逐个确认）
 " +----------+-------------------------------------------------------------------
 "
 " Notes:
@@ -43,9 +43,9 @@
 "   详见折叠命令：
 "       za         打开或关闭当前折叠(open a closed fold, close an open fold)
 "       zc         折叠(close a fold)
-"       zo         展开折叠(close a fold)
+"       zo         展开折叠(open a fold)
 "       zM         关闭所有折叠(set 'foldlevel' to zero)
-"       zR         打开所有折叠(set 'foldlevel' to zero)
+"       zR         打开所有折叠(set 'foldlevel' to the highest fold level)
 " ===============================================================================
 
 
@@ -105,8 +105,8 @@ set smartindent                 " 开启智能缩进
 set autoindent                  " 开启自动缩进
 set backspace=2                 " 设置退格键可用，正常处理 indent, eol, start
 set scrolloff=5                 " 光标距离顶部和底部 5 行
-set laststatus=2                " 命令行为两行
-set cmdheight=2                 " 总是显示状态行
+set laststatus=2                " 总是显示状态栏
+set cmdheight=2                 " 命令行高度为两行
 set autoindent                  " 启用自动对齐功能，把上一行的对齐格式应用到下一行
 set clipboard+=unnamed          " 共享剪贴板   
 set showmatch                   " 高亮显示匹配的括号
@@ -124,7 +124,7 @@ set fileformats=unix,dos,mac    " Vim 自动识别文件格式，缩写：se ff�
 set fileformat=unix             " 设置以 UNIX 的格式保存文件，尽量通用
 set fileencoding=utf-8          " 当前编辑文件的字符编码方式，保存文件也使用这种编码方式
 " Vim 启动时逐一按顺序使用第一个匹配到的编码方式打开文件；chinese 是别名，在 Unix 里表示 GB2312，在 Windows 里表示 cp936；cp936 是 GBK 的别名，是 GB2312 的超集，可以支持繁体汉字，也避免删除半个汉字
-" set fileencodings=ucs-bom,uft-8,default
+" set fileencodings=ucs-bom,utf-8,default
 
 set formatoptions+=m            " 表示自动排版完成的方式。m 表示在任何值高于 255 的多字节字符上分行
 set formatoptions+=B            " B 表示在连接行时，不要在两个多字节字符之间插入空格
@@ -185,9 +185,9 @@ nnoremap U <C-r>                   " 取消撤销操作，减少按键操作
 " 普通模式使用 z 键实现 Backspace 的功能
 nnoremap z i<BS><Esc>l
 
-nmap Y y$                       " 复制 从光标到行尾 所在范围的文本
-nmap <C-a> ggVG                 " 全选，Ctrl+A 组合键
-nmap <Leader>d <Esc>ggVGd       " 一键删除（剪切）当前文件所有内容，其剪切内容放入默认寄存器，可重新粘贴
+nnoremap Y y$                    " 复制 从光标到行尾 所在范围的文本
+nnoremap <C-a> ggVG              " 全选，Ctrl+A 组合键
+nnoremap <Leader>d <Esc>ggVGd    " 一键删除（剪切）当前文件所有内容，其剪切内容放入默认寄存器，可重新粘贴
 
 " 删除（不剪切），不将其剪切内容放入默认寄存器，而是直接丢进黑洞寄存器
 " nnoremap x "_x
@@ -495,8 +495,8 @@ nnoremap <Leader><Leader>c :PlugClean<CR>       " 删除插件
 " imap <silent><F8> <Plug>MarkdownPreview       " 插入模式打开 Markdown 预览
 " nmap <silent><F9> <Plug>StopMarkdownPreview   " 普通模式关闭 Markdown 预览
 " imap <silent><F9> <Plug>StopMarkdownPreview   " 插入模式关闭 Markdown 预览
-nmap <silent><F8> <Plug>MarkdownPreviewTroggle  " 普通模式打开或关闭 Markdown 预览
-imap <silent><F8> <Plug>MarkdownPreviewTroggle  " 插入模式打开或关闭 Markdown 预览
+nmap <silent><F8> <Plug>MarkdownPreviewToggle   " 普通模式打开或关闭 Markdown 预览
+imap <silent><F8> <Plug>MarkdownPreviewToggle   " 插入模式打开或关闭 Markdown 预览
 
 " 插件 NERDTree 按键映射，NERDTree激活后，善用 Shift + ? 快速调出帮助文档
 nnoremap <Leader>n :NERDTreeToggle<CR>          " 打开/关闭目录树
