@@ -14,7 +14,7 @@
 <div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Author:</span><span>chloneda</span></div>
 <div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Repos:</span><span><a href="https://github.com/chloneda/vim-cheatsheet">github.com/chloneda/vim-cheatsheet</a> | <a href="https://gitee.com/chloneda/vim-cheatsheet">gitee.com/chloneda/vim-cheatsheet</a></span></div>
 <div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">License:</span><span>MIT License © 2021 chloneda</span></div>
-<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Version:</span><span>49af35f (2026-12-05)</span></div>
+<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Version:</span><span>2626e2b (2026-12-05)</span></div>
 <div style="border-top:1px dashed #e1e4e8;margin-top:8px;padding-top:8px;color:#6a737d;font-size:11.5px;"><span>Community-compiled quick reference, not official Vim documentation; refer to Vim's official <code>:help</code> for command semantics.</span></div>
 </div>
 -->

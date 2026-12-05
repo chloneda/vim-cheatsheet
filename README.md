@@ -16,7 +16,7 @@
 <div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">作者：</span><span>chloneda</span></div>
 <div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">仓库：</span><span><a href="https://github.com/chloneda/vim-cheatsheet">github.com/chloneda/vim-cheatsheet</a> | <a href="https://gitee.com/chloneda/vim-cheatsheet">gitee.com/chloneda/vim-cheatsheet</a></span></div>
 <div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">许可：</span><span>MIT License © 2021 chloneda</span></div>
-<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">版本：</span><span>49af35f（2026-12-05）</span></div>
+<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">版本：</span><span>2626e2b（2026-12-05）</span></div>
 <div style="border-top:1px dashed #e1e4e8;margin-top:8px;padding-top:8px;color:#6a737d;font-size:11.5px;"><span>社区整理速查资料，非 Vim 官方文档；释义以 Vim 官方 <code>:help</code> 为准。</span></div>
 </div>
 -->
