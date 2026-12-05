@@ -13,7 +13,7 @@
 > 简介：Vim 命令速查表，注释化 vimrc 配置文件，经典 Vim 键盘图，实用 Vim 书籍，Markdown 格式，目录化检索，系统化学习，体系化配置工具集，快速熟悉使用。✨
 
 - [Vim-cheatsheet - GitHub](https://github.com/chloneda/vim-cheatsheet) | [Vim-cheatsheet - Gitee](https://gitee.com/chloneda/vim-cheatsheet)
-- [Vim 官网](https://www.vim.org/) | [Vim GitHub](https://github.com/vim/vim) | [Vim 中文文档](http://vimcdoc.sourceforge.net/doc/help.html)
+- [Vim 官网](https://www.vim.org/) | [Vim GitHub](https://github.com/vim/vim) | [Vim 中文文档](https://github.com/yianwillis/vimcdoc)
 - [Vim 跨平台配置文件 vimrc](./vimrc) | [Vim 体系化工具集](resources/vim-tools.md)
 
 
@@ -1751,12 +1751,11 @@ Ctrl+{char}         # 作为控制字符输入的 {char}；即按住 Ctrl 键再
 - 插件浏览：http://vimawesome.com
 - 正确设置 Alt 换挡键：http://www.skywind.me/blog/archives/2021
 - 视频教程：http://vimcasts.org/
-- 中文帮助：http://vimcdoc.sourceforge.net/doc/help.html
+- 中文帮助：https://github.com/yianwillis/vimcdoc
 - 中文版入门到精通：https://github.com/wsdjeg/vim-galore-zh_cn
 - 五分钟脚本入门：http://www.skywind.me/blog/archives/2193
 - 脚本精通：http://learnvimscriptthehardway.stevelosh.com/
-- 十六年使用经验：http://zzapper.co.uk/vimtips.html
-- 配色方案：http://vimcolors.com/
+- 配色方案：https://vimcolorschemes.com/
 
 
 
@@ -1801,10 +1800,6 @@ Ctrl+{char}         # 作为控制字符输入的 {char}；即按住 Ctrl 键再
 ## 参考信息
 
 - https://github.com/skywind3000/awesome-cheatsheets/blob/master/editors/vim.txt
-- http://blog.g-design.net/post/4789778607/vim-cheat-sheet
-- http://www.fprintf.net/vimCheatSheet.html
-- http://www.ouyaoxiazai.com/article/24/654.html
-- http://bbs.it-home.org/thread-80794-1-1.html
 - http://www.lpfrx.com/wp-content/uploads/2008/09/vi.jpg
 - https://github.com/glts/vim-cottidie/blob/master/autoload/cottidie/tips
 - https://github.com/hobbestigrou/vimtips-fortune/blob/master/fortunes/vimtips

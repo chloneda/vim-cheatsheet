@@ -1714,8 +1714,7 @@ Notation            # Meaning
 - Chinese introduction to Vim: https://github.com/wsdjeg/vim-galore-zh_cn
 - Five-minute scripting tutorial: http://www.skywind.me/blog/archives/2193
 - Learn Vimscript the Hard Way: http://learnvimscriptthehardway.stevelosh.com/
-- Sixteen years of Vim experience: http://zzapper.co.uk/vimtips.html
-- Color schemes: http://vimcolors.com/
+- Color schemes: https://vimcolorschemes.com/
 
 
 ## Tips
@@ -1757,10 +1756,6 @@ Notation            # Meaning
 ## References
 
 - https://github.com/skywind3000/awesome-cheatsheets/blob/master/editors/vim.txt
-- http://blog.g-design.net/post/4789778607/vim-cheat-sheet
-- http://www.fprintf.net/vimCheatSheet.html
-- http://www.ouyaoxiazai.com/article/24/654.html
-- http://bbs.it-home.org/thread-80794-1-1.html
 - http://www.lpfrx.com/wp-content/uploads/2008/09/vi.jpg
 - https://github.com/glts/vim-cottidie/blob/master/autoload/cottidie/tips
 - https://github.com/hobbestigrou/vimtips-fortune/blob/master/fortunes/vimtips
