@@ -10,6 +10,19 @@
 
 
 
+<!--
+<div style="background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:14px 18px;font-size:12.5px;">
+<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">出处：</span><span>Vim 命令速查表（vim-cheatsheet）</span></div>
+<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">作者：</span><span>chloneda</span></div>
+<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">仓库：</span><span><a href="https://github.com/chloneda/vim-cheatsheet">github.com/chloneda/vim-cheatsheet</a> | <a href="https://gitee.com/chloneda/vim-cheatsheet">gitee.com/chloneda/vim-cheatsheet</a></span></div>
+<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">许可：</span><span>MIT License © 2021 chloneda</span></div>
+<div style="display:grid;grid-template-columns:42px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">版本：</span><span>49af35f（2026-12-05）</span></div>
+<div style="border-top:1px dashed #e1e4e8;margin-top:8px;padding-top:8px;color:#6a737d;font-size:11.5px;"><span>社区整理速查资料，非 Vim 官方文档；释义以 Vim 官方 <code>:help</code> 为准。</span></div>
+</div>
+-->
+
+
+
 > 简介：Vim 命令速查表，注释化 vimrc 配置文件，经典 Vim 键盘图，实用 Vim 书籍，Markdown 格式，目录化检索，系统化学习，体系化配置工具集，快速熟悉使用。✨
 
 - [Vim-cheatsheet - GitHub](https://github.com/chloneda/vim-cheatsheet) | [Vim-cheatsheet - Gitee](https://gitee.com/chloneda/vim-cheatsheet)
@@ -1808,5 +1821,35 @@ Ctrl+{char}         # 作为控制字符输入的 {char}；即按住 Ctrl 键再
 
 
 ---
+
+<div style="page-break-after: always;"></div>
+
+## 版权与许可（MIT）
+
+许可全文如下（与仓库 `LICENSE` 文件一致），再分发或摘录时请保留本版权与许可声明。
+
+```text
+MIT License
+
+Copyright (c) 2021 chloneda
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 

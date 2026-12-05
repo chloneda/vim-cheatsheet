@@ -8,6 +8,17 @@
     <a href="./README_EN.md">English</a>
 </p>
 
+<!--
+<div style="background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:14px 18px;font-size:12.5px;">
+<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Source:</span><span>Vim command cheat sheet (vim-cheatsheet)</span></div>
+<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Author:</span><span>chloneda</span></div>
+<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Repos:</span><span><a href="https://github.com/chloneda/vim-cheatsheet">github.com/chloneda/vim-cheatsheet</a> | <a href="https://gitee.com/chloneda/vim-cheatsheet">gitee.com/chloneda/vim-cheatsheet</a></span></div>
+<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">License:</span><span>MIT License © 2021 chloneda</span></div>
+<div style="display:grid;grid-template-columns:60px 1fr;gap:4px 12px;padding:3px 0;"><span style="color:#6a737d;">Version:</span><span>49af35f (2026-12-05)</span></div>
+<div style="border-top:1px dashed #e1e4e8;margin-top:8px;padding-top:8px;color:#6a737d;font-size:11.5px;"><span>Community-compiled quick reference, not official Vim documentation; refer to Vim's official <code>:help</code> for command semantics.</span></div>
+</div>
+-->
+
 > Introduction: Vim command cheat sheets, an annotated vimrc, classic Vim keyboard diagrams and practical Vim books. Markdown format, table-of-contents lookup, systematic learning, a toolkit of Vim configuration tools, and a quick way to get familiar with Vim. ✨
 
 - [Vim-cheatsheet - GitHub](https://github.com/chloneda/vim-cheatsheet) | [Vim-cheatsheet - Gitee](https://gitee.com/chloneda/vim-cheatsheet)
@@ -1762,3 +1773,33 @@ Notation            # Meaning
 - http://michael.peopleofhonoronly.com/vim/
 
 ---
+
+<div style="page-break-after: always;"></div>
+
+## Copyright & License (MIT)
+
+The full license text follows (identical to the repository `LICENSE` file). Please retain this copyright and permission notice when redistributing or excerpting.
+
+```text
+MIT License
+
+Copyright (c) 2021 chloneda
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
