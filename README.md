@@ -88,8 +88,8 @@ H                   # 移动到屏幕上部（H: High）
 M                   # 移动到屏幕中部（M: Middle）
 L                   # 移动到屏幕下部（L: Low）
 gm                  # 移动到屏幕行的中间
-gj                  # 光标向下移动一个屏幕行，非实际行，忽略自动换行
-gk                  # 光标向上移动一个屏幕行，非实际行，忽略自动换行
+gj                  # 光标向下移动一个屏幕行（考虑自动换行，区别于 j 按实际行移动）
+gk                  # 光标向上移动一个屏幕行（考虑自动换行，区别于 k 按实际行移动）
 <S+Up>              # 按住 <Shift> 上档键再按 <Up> 方向键，向上翻页
 <S+Down>            # 按住 <Shift> 上档键再按 <Down> 方向键，向下翻页
 :ju[mps]            # 输出所有跳转
@@ -534,7 +534,7 @@ fx                  # 搜索当前行到指定字符之处
 | c           | 在替换前请求用户进行确认（c: confirm）       |
 | e           | 忽略执行过程中的错误（e: error）            |
 | i           | 不区分大小写（i: ignore）                  |
-| 无          | 只在指定范围内的第一个匹配项进行替换          |
+| 无          | 只替换指定范围内每行的第一个匹配项          |
 
 举例：
 
@@ -716,11 +716,11 @@ ggVG                # 选择全文
 ## 注释命令
 
 ```bash
-Ctrl+v              # 多行注释 步骤 1：进入命令行模式，按 Ctrl+v 进入可视模式，然后按 j 或者 k 字母键选中多行，把需要注释的行标记起来
+Ctrl+v              # 多行注释 步骤 1：进入普通模式，按 Ctrl+v 进入可视模式，然后按 j 或者 k 字母键选中多行，把需要注释的行标记起来
 I                   # 多行注释 步骤 2：按大写字母 I 字母键，再插入注释符，例如 #、//
 <Esc>               # 多行注释 步骤 3：按 <Esc> 退出键就会全部注释了
 
-Ctrl+v              # 取消多行注释 步骤 1：进入命令模式，按 Ctrl+v 进入可视模式，按 l 字母键横向选中列的个数，例如 #、//，需要选中 2 列
+Ctrl+v              # 取消多行注释 步骤 1：进入普通模式，按 Ctrl+v 进入可视模式，按 l 字母键横向选中列的个数，例如 #、//，需要选中 2 列
 j or k              # 取消多行注释 步骤 2：按字母 j 或者 k 键移动选中注释符号
 d                   # 取消多行注释 步骤 3：按 d 字母键就可全部取消注释
 ```
@@ -788,7 +788,7 @@ vim -d {file1} {file2}    # 同时打开 file1 和 file2 文件并 diff 两个�
 :q                  # 关闭光标所在的窗口并退出
 :q[uit]             # 关闭光标所在的窗口并退出
 :q!                 # 不保存文件并强制退出
-:qa[ll]             # 放弃所有文件操作并退出
+:qa[ll]             # 退出所有窗口（有未保存修改时会拒绝退出）
 :qa[ll]!            # 放弃所有文件操作并强制退出
 :x                  # 有改动才写盘并退出，无改动不写盘（因此不改变时间戳）
 ZZ                  # 保存已改动的文件，并关闭退出窗口，等价于 :x
@@ -809,7 +809,7 @@ vim -d -o lfile rfile     # 横向分割窗口比较文件
 :diffs[plit] {file}       # 在当前窗口分割，载入另一个文件 file 进行文件比较 
 :vert diffs {file}        # 在载入文件时要使用纵向分割
 :difft[his]               # 将当前文件加入 diff
-:diffp[atch] {patchfile}  # 将 buffer 中的文件载入当前窗口进行文件比较
+:diffp[atch] {patchfile}  # 用 patchfile 给当前缓冲区打补丁，并在新窗口以 diff 模式对比结果
 
 :diffu[pdate]             # 文件改动后，刷新 diff
 :diffu[pdate]!            # 对所有文件更新 diff
@@ -822,7 +822,7 @@ vim -d -o lfile rfile     # 横向分割窗口比较文件
 
 :diffo[ff]                # 将目前文件退出 diff 模式
 :diffo[ff]!               # 将目前窗口中的所有文件退出 diff 模式
-:qa[ll]                   # 不保存文件修改并退出
+:qa[ll]                   # 退出所有窗口（有未保存修改时会拒绝退出，需 :qa! 强制）
 :wa[ll]                   # 保存全部文件
 :wqa[ll]                  # 修改合并后，保存全部文件并退出
 ```
@@ -890,8 +890,8 @@ vim -d -o lfile rfile     # 横向分割窗口比较文件
 :bl[ast]            # 切换到最后一个缓冲区
 :sbl[ast]           # 横向分割窗口切换到最后一个缓冲区
 
-:bm[odified] [N]    # 切换到下 N 个可更改的缓冲区
-:sbm[odified] [N]	# 横向分割窗口切换到下 N 个可更改的缓冲区
+:bm[odified] [N]    # 切换到下 N 个已修改的缓冲区
+:sbm[odified] [N]	# 横向分割窗口切换到下 N 个已修改的缓冲区
 
 :bd[elete] [N]      # 删除指定 N 编号的缓冲区
 :bdelete[!] {name}  # 删除指定 name 名称的缓冲区，可等效于 :bdelete [N]
@@ -929,7 +929,7 @@ N Ctrl+^            # 切换缓冲区，先输入缓存编号，再按 Ctrl+^
 :sp[lit] {file}     # 横向切分窗口并在新窗口打开文件 file
 :[N]sp[lit]         # 横向切分窗口，N 为新窗口高度行数，内容与当前窗口同步
 :[N]new             # 横向切分出一个 N 行高的窗口，并编辑一个新文件
-:[N]sv[iew] {file}  # 横向切分窗口并在新窗口打开文件 file，等价于 :split，区别在于当前窗口的内容 只读
+:[N]sv[iew] {file}  # 横向切分窗口并在新窗口打开文件 file，等价于 :split，区别在于新窗口的内容只读
 :[N]sf[ind] {file}  # 横向切分窗口，从 path 中找到文件 file 并编辑之
 Ctrl+W s            # 横向切分当前窗口（s: split）
 Ctrl+W f            # 横向切分出一个窗口，并在新窗口打开名称为光标所在词的文件
@@ -1104,7 +1104,7 @@ zE                  # 删除所有折叠
 zm                  # 收起嵌套的折叠，减少 foldlevel（m: more）
 zM                  # 关闭所有折叠，置 foldlevel 为 0，设置 foldenable
 zn                  # 不折叠，重置 foldenable 并打开所有代码（n: none）
-zN                  # 正常折叠，重置 foldenable 并恢复所有折叠（N: Normal）
+zN                  # 正常折叠，设置 foldenable 并恢复所有折叠（N: Normal）
 zr                  # 打开嵌套的折叠，增加 foldlevel（r: reduce）
 zR                  # 打开所有折叠，置 foldlevel 为最大值
 zo                  # 打开光标下的折叠（o: open）
@@ -1217,7 +1217,7 @@ Ctrl+X Ctrl+Y       # 插入模式下向下滚屏
 :his[tory] all            # 查看所有类型的历史记录
 :history c 1,5            # 查看第一到第五条命令行历史
 :history search 或 / 或 ? # 查看搜索历史
-:call histdel("")         # 删除历史记录
+:call histdel("cmd")      # 删除命令行历史记录
 :help :history            # 查看 :history 命令的帮助信息
 ```
 
@@ -1336,8 +1336,8 @@ Vim 寄存器分类。
 |    o    | 操作符等待                     | :omap {lhs} {rhs}    |  :om {lhs} {rhs}    |
 |    !    | 插入和命令行模式                | :map! {lhs} {rhs}    |  无                 |
 |    i    | 插入模式                       | :imap {lhs} {rhs}    |  :im {lhs} {rhs}   |
-|    I    | 插入、命令行和 Lang-Arg 模式     | :lmap {lhs} {rhs}   |   :lm {lhs} {rhs}   |
-|    c    | 命令行模式                     | :cmap {lhs} {rhs}    |   :lm {lhs} {rhs}  |
+|    l    | 插入、命令行和 Lang-Arg 模式     | :lmap {lhs} {rhs}   |   :lm {lhs} {rhs}   |
+|    c    | 命令行模式                     | :cmap {lhs} {rhs}    |   :cm {lhs} {rhs}  |
 |  nore   | 不递归（non-recursive）映射，和以上前缀自由搭配使用 | :noremap {lhs} {rhs} |   :nor {lhs} {rhs} |
 |   un    | 取消 :map 绑定的 {lhs}         | :unmap {lhs}         |   无               |
 
@@ -1368,7 +1368,7 @@ Vim 寄存器分类。
 | 键              | 键说明         | 组合键                      |
 | :------------: | ------------- | --------------------------- |
 | \<F1> ~ \<F12> | 功能键 F1 ～ F12 |                           | 
-| \<K0> ~ \<K9>  | 数值 0 到 9    |                             | 
+| \<k0> ~ \<k9>  | 数值 0 到 9    |                             | 
 | \<Shift>       | Shift 键      | <S-...> <s-...> <Shift-...> |
 | \<Ctrl>        | Ctrl 键       | <C-...> <c-...> <Ctrl-...>  |
 | \<Alt>         | Alt 键        | <A-...> <a-...> <Alt-...>   |

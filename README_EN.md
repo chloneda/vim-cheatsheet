@@ -83,8 +83,8 @@ H                   # To the top line of the screen (H: High)
 M                   # To the middle line of the screen (M: Middle)
 L                   # To the bottom line of the screen (L: Low)
 gm                  # To the middle of the screen line
-gj                  # Down one screen line (ignores line wrapping)
-gk                  # Up one screen line (ignores line wrapping)
+gj                  # Down one screen line (respects line wrapping, unlike j)
+gk                  # Up one screen line (respects line wrapping, unlike k)
 <S+Up>              # Hold <Shift> and press <Up> to scroll a page up
 <S+Down>            # Hold <Shift> and press <Down> to scroll a page down
 <S+Left>            # Insert mode only: one word left. Normal mode has no default mapping for this
@@ -773,7 +773,7 @@ vim -d {file1} {file2}    # Open file1 and file2 and show the differences betwee
 :q                  # Close the window and quit (q: quit)
 :q[uit]             # Close the window and quit
 :q!                 # Quit without writing the file
-:qa[ll]             # Quit all windows without writing changes
+:qa[ll]             # Quit all windows (fails if there are unsaved changes)
 :qa[ll]!            # Quit all windows without writing, also when modified buffers are listed
 :x                  # Write the file only if it was changed and quit (so the time stamp is not updated)
 ZZ                  # Write the file if it was changed and close the window, same as :x
@@ -806,7 +806,7 @@ vim -d -o lfile rfile    # Compare two files in horizontally split windows
 
 :diffo[ff]                # Remove the current file from diff mode
 :diffo[ff]!               # Remove all files in the current window from diff mode
-:qa[ll]                   # Quit without writing
+:qa[ll]                   # Quit all windows (fails if there are unsaved changes)
 :wa[ll]                   # Write all files
 :wqa[ll]                  # Write all files and quit after merging
 ```
@@ -1079,7 +1079,7 @@ zE                  # Delete all folds in the window
 zm                  # Fold one more level: decrement 'foldlevel' (m: more)
 zM                  # Close all folds: set 'foldlevel' to 0 and enable folding
 zn                  # Fold none: reset 'foldenable' and open all folds (n: none)
-zN                  # Fold normal: reset 'foldenable' and restore all folds (N: Normal)
+zN                  # Fold normal: set 'foldenable' and restore all folds (N: Normal)
 zr                  # Reduce folding one level: increment 'foldlevel' (r: reduce)
 zR                  # Open all folds: set 'foldlevel' to the maximum
 zo                  # Open the fold under the cursor (o: open)
@@ -1565,7 +1565,7 @@ If several autocommands are defined for the same file and the same event, all of
 
 About the encoding options:
 
-- encoding (abbreviated enc): the encoding used inside Vim, for the buffer text, menu text, messages and so on. It should normally not be changed by the user, and setting it after Vim has started has no effect. Think of it as Vim's own internal variable: file encoding problems are never caused by 'encoding'.
+- encoding (abbreviated enc): the encoding used inside Vim, for the buffer text, menu text, messages and so on. It should normally not be changed by the user, and setting it after Vim has started is discouraged and may cause problems. Think of it as Vim's own internal variable: file encoding problems are never caused by 'encoding'.
 - fileencoding (fenc): the encoding of the file currently being edited in the current buffer. When the file is written, it is written with this encoding.
 - fileencodings (fencs): the list of encodings tried when opening a file. On startup they are tried from first to last, and 'fileencoding' is set to the first that works. Put encodings that are strict first and latin1 last.
 - termencoding (tenc): the encoding used by the terminal Vim is working in. When using Vim in a terminal, it should be set to the encoding used by the terminal.
