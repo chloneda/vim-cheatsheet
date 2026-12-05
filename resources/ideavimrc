@@ -43,7 +43,7 @@ set clipboard+=ideaput
 set history=200                 " 记录 200 条历史命令，默认是 20 条
 set showtabline=2               " 总是显示标签栏
 set laststatus=2                " 总是显示状态栏
-set paste                       " 开启粘贴的模式
+" set paste                       " 不启用：常驻 paste 会禁用插入模式映射
 set ruler                       " 显示光标当前位置
 set scrolloff=10                " 光标距离顶部和底部 10 行
 
@@ -59,8 +59,8 @@ let g:EasyMotion_do_mapping=0   " 禁用 Easymotion 默认映射
 set commentary                  " 注释插件
 set surround                    " Surround 插件
 set keep-english-in-normal      " 自动切换 输入法
-set ideavimsupport+=dialog      " 在对话框编辑器中禁用 IdeaVim
-set ideaenabledbufs+=singleline
+set ideavimsupport+=dialog      " 在对话框编辑器中启用 IdeaVim
+set ideavimsupport+=singleline
 let g:argtextobj_pairs="(:),{:},<:>"    " 设置在(a,b) 、{a,b} 、<a,b> 这种括号里面
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -98,8 +98,6 @@ nnoremap <silent> # #zz
 nnoremap <silent> g* g*zz
 
 " Center screen when moving up and down
-nnoremap <C-u> <C-u>zz
-nnoremap <C-o> <C-d>zz
 vnoremap <C-u> <C-u>zz
 vnoremap <C-o> <C-d>zz
 nnoremap <C-d> 3<C-e>zz
@@ -168,16 +166,16 @@ nnoremap zr zR
 nnoremap zc zC
 
 " <Leader>+数字键 切换 Tab
-nmap <silent> \1 1gt<CR>
-nmap <silent> \2 2gt<CR>
-nmap <silent> \3 3gt<CR>
-nmap <silent> \4 4gt<CR>
-nmap <silent> \5 5gt<CR>
-nmap <silent> \6 6gt<CR>
-nmap <silent> \7 7gt<CR>
-nmap <silent> \8 8gt<CR>
-nmap <silent> \9 9gt<CR>
-nmap <silent> \0 10gt<CR>
+nnoremap <silent> <Leader>1 1gt<CR>
+nnoremap <silent> <Leader>2 2gt<CR>
+nnoremap <silent> <Leader>3 3gt<CR>
+nnoremap <silent> <Leader>4 4gt<CR>
+nnoremap <silent> <Leader>5 5gt<CR>
+nnoremap <silent> <Leader>6 6gt<CR>
+nnoremap <silent> <Leader>7 7gt<CR>
+nnoremap <silent> <Leader>8 8gt<CR>
+nnoremap <silent> <Leader>9 9gt<CR>
+nnoremap <silent> <Leader>0 10gt<CR>
 
 " 书签管理
 nmap mm <Action>(ToggleBookmark)
@@ -288,7 +286,7 @@ noremap <C-P> :action GotoPreviousError<CR>                " 上一个错误
 nnoremap <Leader>fp :action ShowFilePath<CR>               " 显示当前文件的文件路径
 
 nnoremap wt :action ActiveToolwindowGroup<CR>
-nnoremap wj :action ActivateStructureToolWindow<CR
+nnoremap wj :action ActivateStructureToolWindow<CR>
 
 nnoremap <leader>' :action ShowBookmarks<CR>
 nnoremap ]b :action GotoNextBookmark<CR>
@@ -344,7 +342,7 @@ nnoremap <Leader>ga mm`m:action GotoAction<CR>              " 动作跳转
 nnoremap <Leader>gf mm`m:action GotoFile<CR>                " 跳到文件搜索，经常使用
 nnoremap <Leader>gt mm`m:action GotoTest<CR>                " 测试类跳转
 nnoremap <Leader>gc mm`m:action GotoClass<CR>               " Java 类跳转
-nnoremap <Leader>fp mm`m:action FindInPath<CR>              " 文本跳转
+nnoremap <Leader>fi mm`m:action FindInPath<CR>              " 文本跳转
 nnoremap <Leader>ne mm`m:action GotoNextError<CR>           " 跳转下个报错处
 nnoremap <Leader>pe mm`m:action GotoPreviousError<CR>       " 跳转上个报错处
 nnoremap <Leader>gs mm`m:action GotoSuperMethod<CR>         " 从子类方法跳到父类的方法
@@ -409,7 +407,7 @@ noremap <Leader>si <ESC>:action SmartStepInto<CR>           " step into
 noremap <Leader>daw :action Debugger.AddToWatch<CR>         " 添加新的 Debug 观察
 noremap <Leader>fc :action ForceRunToCursor<CR>             " Debug 强制运行到光标处
 noremap <Leader>hs :action Hotswap<CR>                      " 安装了 JRebel 且在 JRebel Debug 下才生效，热更新
-noremap <Leader>DD :action JRebel Debug<CR>                 " 安装了 JRebel 的 Debug 运行
+" noremap <Leader>DD :action JRebel Debug<CR>                 " 暂禁用：action id 含空格无效，请用 :actionlist 查证 JRebel 真实 id
 noremap <Leader>df :action Debugger.PopFrame<CR>            " 弹出帧
 noremap <Leader>pp :action ShowExecutionPoint<CR>           " 显示当前断点位置
 noremap <Leader>ds :action StreamTracerAction<CR>           " 流追踪技术
@@ -445,7 +443,7 @@ nnoremap <Leader>vgt :action Git.CreateNewTag<CR>
 nnoremap <Leader>vgc :action Git.CompareWithBranch<CR>
 
 nnoremap <Leader>vv :action ActivateVersionControlToolWindow<CR>
-nnoremap <Leader>va :set norelativenumber<CR>:action Annotate<CR>
+nnoremap <Leader>vA :set norelativenumber<CR>:action Annotate<CR>
 
 nnoremap <Leader>vpr <Action>(Github.View.Pull.Request)
 nnoremap <Leader>vlc <Action>(Vcs.Show.Local.Changes)
@@ -522,12 +520,11 @@ noremap <Leader>nE :action NewElement<CR>                   " 新建文件元素
 noremap <Leader>de :action SafeDelete<CR>                   " 删除当前文件元素
 nnoremap <CR><CR> :action ShowIntentionActions<CR>          " IDEA 智能提示
 nnoremap <Leader><CR> :action GotoNextError<CR>             " 跳转下个报错处(与 IDEA 智能提示配起来)
-noremap <Leader>ps :action ShowProjectStructureSettings<CR> " 打开项目设置
 noremap <Leader>ri :action RevealIn<CR>                     " 露出文件夹
 noremap <Leader>cu :action CloseAllUnmodifiedEditors<CR>    " 删除未修改的 Tab
 noremap <Leader>oc :action OpenCodotaSearch<CR>             " Codota 查找类似代码，需要提前安装 Codota 插件
 noremap <Leader>AC :action ActivateCodotaToolWindow<CR>     " Codota 激活窗口，需要提前安装 Codota 插件
-noremap <Leader>cs :action CodotaLeanSearchCrossRefAction<CR> " Codota 激活窗口，需要提前安装 Codota 插件
+noremap <Leader>cx :action CodotaLeanSearchCrossRefAction<CR> " Codota 交叉引用搜索，需要提前安装 Codota 插件
 noremap <Leader>csdn :action SearchByCSDN<CR>               " CSDN 万能工具，需要提前安装 CSDN 插件
 noremap <Leader>rp :action ReplaceInPath<CR>                " 替换
 noremap <Leader>dl :action DatabaseView.OpenDdlInConsole<CR> " 打开 DDL 语句

@@ -16,7 +16,7 @@
 " | Key      | Function
 " +----------+-------------------------------------------------------------------
 " | F1       | 取消 Vim 查找高亮显示
-" | F2       | 重命名文件。注：使用时请评估 rm 命令的风险
+" | F2       | 重命名文件，并删除原文件
 " | F3       | 打开或关闭显示行号
 " | F4       | 设置代码自动折行
 " | F5       | 删除所有空行
@@ -27,7 +27,7 @@
 " | F10      | 新建标签页
 " | F11      | 非空行后间隔（加入空行）
 " | F12      | 显示非可见字符
-" | <Ctrl+c> | 退出 Vim（:confirm qall，有未保存内容时逐个确认）
+" | <Ctrl+c> | 退出 Vim（:qall!，强制退出，未保存的修改将被丢弃）
 " +----------+-------------------------------------------------------------------
 "
 " Notes:
@@ -145,7 +145,7 @@ set ruler                       " 显示光标当前位置
 set title                       " Show file in titlebar
 set foldmethod=indent           " 基于缩进进行代码折叠，fdm 是 foldmethod 的缩写
 set nofoldenable                " 启动 Vim 时关闭折叠
-set selection=exclusive         " 指定在选择文本时光标所在位置也属于被选中的范围
+set selection=exclusive         " 指定在选择文本时光标所在位置的字符不属于被选中的范围
 set selectmode=mouse,key        " 使鼠标和键盘都可以控制光标选择文本
 set ignorecase                  " 搜索时忽略大小写
 set smartcase                   " 智能大小写敏感，只要有一个字母大写，就大小写敏感，否则不敏感
@@ -160,7 +160,7 @@ set equalalways                 " 分割窗口时保持相等的宽/高
 set splitright                  " 竖直 split 时，在右边开启
 set splitbelow                  " 水平 split 时，在下边开启
 set viminfo+=!                  " 保存全局变量
-set iskeyword+=_,$,@,%,#,-      " 带有如下符号的单词不要被换行分割
+set iskeyword+=_,$,@,%,#,-      " 将带有如下符号的字符也视为单词的一部分（影响 w/b 等单词移动）
 set autochdir                   " 自动切换工作目录为当前文件所在的目录，修改或者添加文件的时候，特别有用
 " }}}
 
@@ -220,7 +220,7 @@ nnoremap <Leader><Down>  :resize -5<CR>            " 多窗口时，将当前窗
 nnoremap <Leader><Right> :vertical resize +5<CR>   " 多窗口时，将当前窗口的宽度增加 5 列
 nnoremap <Leader><Left>  :vertical resize -5<CR>   " 多窗口时，将当前窗口的宽度减少 5 列
 
-" 无论是 Normal/Insert 模式，按 Ctrl+s 保存文件
+" Normal 模式按 Ctrl+s 保存并退出；Insert 模式按 Ctrl+s 仅保存文件
 nnoremap <C-s> :wq!<CR>         " Normal 模式，按 Ctrl+s 保存文件并退出
 inoremap <C-s> <Esc>:w<CR>a     " Insert 模式，按 Ctrl+s 保存文件并重新进入插入模式
 
@@ -493,8 +493,8 @@ nnoremap <Leader><Leader>c :PlugClean<CR>       " 删除插件
 " 预览插件 Markdown-preview 按键映射
 " nmap <silent><F8> <Plug>MarkdownPreview       " 普通模式打开 Markdown 预览
 " imap <silent><F8> <Plug>MarkdownPreview       " 插入模式打开 Markdown 预览
-" nmap <silent><F9> <Plug>StopMarkdownPreview   " 普通模式关闭 Markdown 预览
-" imap <silent><F9> <Plug>StopMarkdownPreview   " 插入模式关闭 Markdown 预览
+" nmap <silent><F9> <Plug>MarkdownPreviewStop   " 普通模式关闭 Markdown 预览
+" imap <silent><F9> <Plug>MarkdownPreviewStop   " 插入模式关闭 Markdown 预览
 nmap <silent><F8> <Plug>MarkdownPreviewToggle   " 普通模式打开或关闭 Markdown 预览
 imap <silent><F8> <Plug>MarkdownPreviewToggle   " 插入模式打开或关闭 Markdown 预览
 
@@ -537,7 +537,7 @@ nnoremap <silent><Leader>gb :Git blame<CR>
 nnoremap <silent><Leader>gl :Git log
 nnoremap <silent><Leader>gp :Git push<CR>
 nnoremap <silent><Leader>gpp :Git pull<CR>
-nnoremap <silent><Leader>gm :call <SID>showGitMessage()<CR>
+" nnoremap <silent><Leader>gm :call <SID>showGitMessage()<CR>  " 暂禁用：showGitMessage() 函数未定义
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " 插件 NERDTree-git 自定义配置
@@ -567,7 +567,7 @@ let g:NERDTreeGitStatusIndicatorMapCustom = {
 " GVim 启动时窗口自动居中
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 function WindowCenterInScreen()
-    set lines = 9999 columns = 9999
+    set lines=9999 columns=9999
     " 系统窗口边框的大小, 像素为单位
     let g:windowsSizeFixX = 58
     let g:windowsSizeFixY = 118
@@ -579,7 +579,7 @@ function WindowCenterInScreen()
     let g:windowsScreenWidth = float2nr(winwidth(0) * g:windowsScaleX) + g:windowsPosOldX + g:windowsSizeFixX
     let g:windowsScreenHeight = float2nr(winheight(0) * g:windowsScaleY) + g:windowsPosOldY + g:windowsSizeFixY
     " 设置窗口显示的行数和列数
-    set lines = 45 columns = 148
+    set lines=45 columns=148
     let g:windowsSizeWidth = float2nr(winwidth(0) * g:windowsScaleX) + g:windowsSizeFixX
     let g:windowsSizeHeight = float2nr(winheight(0) * g:windowsScaleY) + g:windowsSizeFixY
     let g:windowsPosX = ((g:windowsScreenWidth - g:windowsSizeWidth) / 2)
@@ -749,8 +749,13 @@ if has("gui_running")
     nnoremap <Leader>cc :!start cmd /k cd %:p:h:8<CR>   " open windows command prompt in the current file's directory
     nnoremap <Leader>ce :!start explorer %:p:h:8<CR>    " open explorer in the current file's directory
 
-    " GVim 启动时最大化
-    autocmd GUIEnter * simalt ~x
+    " GVim 启动时最大化（simalt 仅 Windows 可用）
+    if g:is_windows
+        augroup gui_maximize
+            autocmd!
+            autocmd GUIEnter * simalt ~x
+        augroup END
+    endif
     " GVim 启动时窗口自动居中
     " au GUIEnter * call WindowCenterInScreen()
 
