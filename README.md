@@ -261,7 +261,7 @@ ct(                 # 改写到小括号前
 dd                  # 删除（剪切）当前行，当前行会存到寄存器里（d: delete = cut）
 dd[N]p              # 删除（剪切）当前行后粘贴 N 份，复制空行时很有用
 d0                  # 删除（剪切）到行首
-d^                  # 删除（剪切）到行首非零字符
+d^                  # 删除（剪切）到行首非空字符
 d$                  # 删除（剪切）到行末
 D                   # 删除（剪切）到行末，等价于 d$
 dw                  # 删除（剪切）当前单词
@@ -387,8 +387,8 @@ va'、va"、va(、va[、va{、va<                # 分别选中这些配对标�
 :le[ft]                   # 本行文字靠左
 :ri[ght]                  # 本行文字靠右
 :[range]ce[nter] [width]  # 在 range 范围行的文字居中
-:[range]le[ft] [indent]   # 在 range 范围行的行文字靠左
-:[range]ri[ght] [width]   # 在 range 范围行的行文字靠右
+:[range]le[ft] [indent]   # 在 range 范围行的文字靠左
+:[range]ri[ght] [width]   # 在 range 范围行的文字靠右
 gq                        # 对选中的文字重排，即对过长文字进行断行
 gqq                       # 重排当前行
 [N]gqq                    # 重排 N 行
@@ -397,7 +397,7 @@ gqap                      # 重排当前段落
 [N]gqj                    # 重排当前行和下面 N 行
 gqG                       # 重排当前位置到文章末尾
 J                         # 将两行合并为一行，行之间带空格
-[N]J                      # 将 N 多行合并为一行，行之间带空格
+[N]J                      # 将 N 行合并为一行，行之间带空格
 {visual}J		          # 可视模式下将多行合并为一行
 g+Shift+j                 # 将两行合并为一行，且合并后不留空格
 ==                        # 自动缩进，当前文件所有行自动缩进对齐使用 gg=G
@@ -923,7 +923,7 @@ N Ctrl+^            # 切换缓冲区，先输入缓存编号，再按 Ctrl+^
 
 ## 分屏窗口
 
-> 分屏窗口是基于 Ctrl+W 快捷键的，Ctrl 是控制功能键，W 是代表 Windom，Ctrl+W 代表控制窗口的意思。
+> 分屏窗口是基于 Ctrl+W 快捷键的，Ctrl 是控制功能键，W 是代表 Window，Ctrl+W 代表控制窗口的意思。
 
 ```bash
 :sp[lit] {file}     # 横向切分窗口并在新窗口打开文件 file
@@ -1101,11 +1101,11 @@ zk                  # 定位到上一个折叠处
 zd                  # 删除光标下折叠（d: delete）
 zD                  # 递归删除折叠（D: Delete）
 zE                  # 删除所有折叠
-zm                  # 收起嵌套的折行，减少 foldlevel（m: more）
+zm                  # 收起嵌套的折叠，减少 foldlevel（m: more）
 zM                  # 关闭所有折叠，置 foldlevel 为 0，设置 foldenable
 zn                  # 不折叠，重置 foldenable 并打开所有代码（n: none）
 zN                  # 正常折叠，重置 foldenable 并恢复所有折叠（N: Normal）
-zr                  # 打开嵌套的折行，增加 foldlevel（r: reduce）
+zr                  # 打开嵌套的折叠，增加 foldlevel（r: reduce）
 zR                  # 打开所有折叠，置 foldlevel 为最大值
 zo                  # 打开光标下的折叠（o: open）
 zO                  # 递归打开折叠（O: Open）
@@ -1261,7 +1261,7 @@ Vim 寄存器分类。
 | 逐级临时缓存寄存器 | "1 - "9  | 所有不带范围（‘(’，‘)’，‘{’，‘}’）、操作涉及 1 行以上的删除修改操作（x、s、d、c）的数据都会复制到逐级临时缓存寄存器，并在新的数据加入时，逐级先后推移。1 的数据复制到 2，2 到 3，最后的 9 寄存器内容将会被删除 |
 | 黑洞寄存器        | "_       | 几乎所有的操作涉及的数据都会被复制到寄存器，如果想让操作的数据不经过寄存器，可以指定黑洞寄存器，数据到该寄存器就会消失掉，不能显示，也不存在 |
 | 系统剪切板        | "+ 或 "* | 与 Vim 外部的 GUI 交互数据时，需要使用专用的系统剪切板                                   |
-| 表达式寄存器      | "=       | 所有寄存器里最特殊的一个，用于计算表达式。输入完该寄存器应用后，会在命令行里提示「=」，按需输入表达式，结果将会显示到光标处            |
+| 表达式寄存器      | "=       | 所有寄存器里最特殊的一个，用于计算表达式。输入完该寄存器引用后，会在命令行里提示「=」，按需输入表达式，结果将会显示到光标处            |
 | 其他寄存器        | -        | - |
 
 
@@ -1310,7 +1310,7 @@ Vim 寄存器分类。
 :omapc[lear]                 # 清除操作符等待模式下的映射
 :nmapc[lear]                 # 清除普通模式下的映射
 :cmapc[lear]                 # 清除命令行模式下的映射
-:scr[iptnames]               # 查看 Vim 加载时加载了那些插件和脚本
+:scr[iptnames]               # 查看 Vim 加载时加载了哪些插件和脚本
 ```
 
 **按键映射命令格式：**
@@ -1338,7 +1338,7 @@ Vim 寄存器分类。
 |    i    | 插入模式                       | :imap {lhs} {rhs}    |  :im {lhs} {rhs}   |
 |    I    | 插入、命令行和 Lang-Arg 模式     | :lmap {lhs} {rhs}   |   :lm {lhs} {rhs}   |
 |    c    | 命令行模式                     | :cmap {lhs} {rhs}    |   :lm {lhs} {rhs}  |
-|  nore   | 不递归（no rerecursion）映射，和以上前缀自由搭配使用 | :noremap {lhs} {rhs} |   :nor {lhs} {rhs} |
+|  nore   | 不递归（non-recursive）映射，和以上前缀自由搭配使用 | :noremap {lhs} {rhs} |   :nor {lhs} {rhs} |
 |   un    | 取消 :map 绑定的 {lhs}         | :unmap {lhs}         |   无               |
 
 
@@ -1445,7 +1445,7 @@ nnoremap gl $       # 普通模式下按 gl 键进行行尾跳转，代替数字
 
 文件管理插件
 - [vim-startify](https://github.com/mhinz/vim-startify)：Vim 启动插件。
-- [nerdtree](https://github.com/preservim/nerdtree)：显示 Vim 目录树插件，常与 Tarbar、Ctrlp 搭配使用。
+- [nerdtree](https://github.com/preservim/nerdtree)：显示 Vim 目录树插件，常与 Tagbar、Ctrlp 搭配使用。
 - [nerdtree-git-plugin](https://github.com/Xuyuanp/nerdtree-git-plugin)：显示 NERDTree 目录树的 Git 状态信息。
 
 Markdown 插件
@@ -1544,7 +1544,7 @@ Ex 模式              # 按 Q 字母键进入 Ex 模式，与命令行模式类
 :h[elp] aug[roup]            # 查看自动命令组的帮助文档
 ```
 
-> 通过 :augroup 命令，可以将多个相关联的自动命令分组管理，以便于按组来查看或删除自动命令。例如以下命令，将 C 语言开发的相关自动命令，组织在「cprogram」组内。详情亦见 **[vimrc 配置文件](./vimrc)** 中的自动代码折叠。
+> 通过 :augroup 命令，可以将多个相关联的自动命令分组管理，以便于按组来查看或删除自动命令。例如以下命令，将 C 语言开发的相关自动命令，组织在「cprograms」组内。详情亦见 **[vimrc 配置文件](./vimrc)** 中的自动代码折叠。
 
 ```bash
 :augroup cprograms
@@ -1565,7 +1565,7 @@ Ex 模式              # 按 Q 字母键进入 Ex 模式，与命令行模式类
 ```bash
 :cope[n] [height]   # 打开 Quickfix 窗口以显示当前的错误列表，height 表示高度，单位为行
 :lop[en] [height]   # 打开 Quickfix 窗口以显示当前窗口的位置列表
-:ccl[ose]           # 关闭 Qiuckfix 窗口
+:ccl[ose]           # 关闭 Quickfix 窗口
 :lcl[ose]           # 关闭显示当前窗口位置列表的窗口
 :cw[indow] [height] # 出现识别错误时打开 Quickfix 窗口；否则什么也不做
 :lw[indow] [height] # 等价于 :cwindow，除了使用显示当前窗口的位置列表
@@ -1675,7 +1675,7 @@ g Ctrl+G            # 单词统计，按 g 再同时按 Ctrl+g 组合键
 {operator}          # 表示操作符，用于对文本进行删除或修改操作的命令
 {visual}            # 选中的文本区域，先用 v、V 或者 Ctrl+v 设定开始位置，然后用移动光标的命令来选定选择文本的另一端
 Ctrl+{char}         # 作为控制字符输入的 {char}；即按住 Ctrl 键再按 {char}，{char} 是大写字母还是小写字母都一样
-````
+```
 
 
 
@@ -1737,7 +1737,7 @@ Ctrl+{char}         # 作为控制字符输入的 {char}；即按住 Ctrl 键再
 <k0>~<k9>           # 小键盘 0 到 9
 
 <S-...>             # Shift ＋ 其它键
-<C-...>             # Ctr ＋ 其它键
+<C-...>             # Ctrl ＋ 其它键
 <M-...>             # Alt ＋ 键 或 Meta ＋ 键
 <A-...>             # 同 <M-...>    
 ```

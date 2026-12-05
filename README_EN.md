@@ -1725,7 +1725,7 @@ Notation            # Meaning
 - Many people use Ctrl+[ instead of <Esc>: with the left little finger on Ctrl and the right little finger on [, it is very convenient once you get used to it.
 - If strange characters appear when using the Vim 8 embedded terminal in some terminals, use :set t_RS= t_SH= to fix it.
 - If strange characters appear when using NeoVim in some terminals, use :set guicursor= to fix it.
-- Use ciw, ci[, ci", ci( and diw, di[, di", ci( to quickly change or delete text.
+- Use ciw, ci[, ci", ci( and diw, di[, di", di( to quickly change or delete text.
 - When moving the cursor within a line, use w b e or W B E instead of h l or the arrow keys: it is much faster.
 - Shift is the accelerator key: w b e move slowly, but W B E move fast.
 - Summarize new tricks yourself. For example, 0w is easier to type than ^ to move to the first non-blank character of a line.
@@ -1740,7 +1740,7 @@ Notation            # Meaning
 - When searching, use Ctrl+R Ctrl+W to insert the word under the cursor. This also works in command-line mode.
 - When mapping keys, use noremap by default and only use map when really needed.
 - After yanking text with y, press Ctrl+R in command-line mode and then "0 to insert the yanked text.
-- GVim under Windows can set set rop=type:directx,renmode:5 to improve the display.
+- GVim under Windows can set rop=type:directx,renmode:5 to improve the display.
 - Whenever something feels inefficient, stop and think about the right and efficient way to do it.
 
 

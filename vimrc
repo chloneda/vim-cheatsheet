@@ -16,7 +16,7 @@
 " | Key      | Function
 " +----------+-------------------------------------------------------------------
 " | F1       | 取消 Vim 查找高亮显示
-" | F2       | 重命名文件。注：使用是请评估 rm 命令的风险
+" | F2       | 重命名文件。注：使用时请评估 rm 命令的风险
 " | F3       | 打开或关闭显示行号
 " | F4       | 设置代码自动折行
 " | F5       | 删除所有空行
@@ -248,7 +248,7 @@ inoremap < <><Esc>i
 inoremap ' ''<Esc>i
 inoremap ` ``<ESC>i
 
-" Vim 搜索结果居中展示，silien 命令（sil[ent][!] {command}）用于安静地执行命令，既不显示正常的消息，也不会把它加进消息历史
+" Vim 搜索结果居中展示，silent 命令（sil[ent][!] {command}）用于安静地执行命令，既不显示正常的消息，也不会把它加进消息历史
 nnoremap <silent> n nzz         " 正向重复上一次搜索并居中显示结果
 nnoremap <silent> N Nzz         " 反向重复上一次搜索并居中显示结果
 nnoremap <silent> * *zz         " 向后搜索光标所在的单词并居中显示结果
@@ -378,7 +378,7 @@ nnoremap <F3> :set nu! nu?<CR>     " 普通模式下按 F3 打开或关闭显示
 nnoremap <F4> :set wrap! wrap?<CR> " 设置代码自动折行
 nnoremap <F5> :g/^\s*$/d<CR>       " 删除所有空行
 nnoremap <F6> :exec exists('syntax_on') ? 'syn off' : 'syn on'<CR>      " 普通模式下按 F6 打开(或关闭) 语法高亮
-inoremap <F7> <C-X><C-O>           " 按下 F7 自动补全代码，注意该映射语句后不能有其他字符，包括 Tab；否则按下 F3 会自动补全一些乱码
+inoremap <F7> <C-X><C-O>           " 按下 F7 自动补全代码，注意该映射语句后不能有其他字符，包括 Tab；否则按下 F7 会自动补全一些乱码
 " 新标签页打开终端 terminal，避免退出 Vim 来执行外部命令，退出终端请键入 exit，然后按下 Return 键
 nnoremap <F9> :tab terminal<CR>
 nnoremap <F10> <Esc>:tabnew<CR>    " 指定 F10 功能键来新建标签页
@@ -442,7 +442,7 @@ autocmd BufWritePost $MYVIMRC source $MYVIMRC    " 让 vimrc 配置变更立即�
 " 需要提前安装 vim-plug 管理插件
 call plug#begin('~/.vim/plugged')
 
-" Apperance
+" Appearance
 Plug 'morhetz/gruvbox'                   " 界面配色方案
 Plug 'vim-airline/vim-airline'           " Vim 状态栏，提供更优秀的显示功能
 
@@ -455,7 +455,7 @@ Plug 'mbbill/undotree'                   " 提供强大的撤销更改功能
 
 " File manage
 Plug 'mhinz/vim-startify'                " Vim 启动插件
-Plug 'preservim/nerdtree'                " 显示 Vim 目录树插件，常与 Tarbar、Ctrlp 搭配使用
+Plug 'preservim/nerdtree'                " 显示 Vim 目录树插件，常与 Tagbar、Ctrlp 搭配使用
 Plug 'Xuyuanp/nerdtree-git-plugin'       " 显示 NERDTree 目录树的 Git 状态信息 
 
 " Markdown
@@ -514,9 +514,9 @@ let NERDTreeIgnore = ['\.pyc$', '\.swp', '\.swo', '\.vscode', '__pycache__']
 " 打开 Vim 时如果没有文件自动打开 NERDTree
 " autocmd vimenter * if !argc()|NERDTree|endif
 " 当 NERDTree 为剩下的唯一窗口时自动关闭
-" autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endi
+" autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
 
-" 插件 Tarbar 按键映射，要善于使用 Shift + ? 查看帮助
+" 插件 Tagbar 按键映射，要善于使用 Shift + ? 查看帮助
 nnoremap <Leader>t :TagbarToggle<CR>
 
 " 插件 Undotree 按键映射，要善于使用 Shift + ? 查看帮助
@@ -742,7 +742,7 @@ if has("gui_running")
     set helplang=cn                 " 帮助系统设置为中文
     set langmenu=zh_CN.UTF-8        " 显示中文菜单语言
     set t_Co=256                    " 指定配色方案是 256 色
-    language messages zh_CN.utf-8   " 设置提示信息为中文，解决 consle 输出乱码
+    language messages zh_CN.utf-8   " 设置提示信息为中文，解决 console 输出乱码
     source $VIMRUNTIME/delmenu.vim  " 导入删除菜单脚本，删除乱码的菜单
     source $VIMRUNTIME/menu.vim     " 导入正常的菜单脚本
 
@@ -773,12 +773,12 @@ else
     endif
 endif
 
-if has('nvim')                     " Use floating windows to complete the commond, only neovim support
+if has('nvim')                     " Use floating windows to complete the command, only neovim support
     set wildoptions=pum
-    set termguicolors              " With out this settings, transparable float-win will not work normally
-    set pumblend=30                " Let floatingwindow to be transparable
+    set termguicolors              " Without this settings, transparent float-win will not work normally
+    set pumblend=30                " Let floating window to be transparent
 else
-    set wildmode=list:longest,full " Set list to show completeopt, however it will lead to disfunc for floating windows
+    set wildmode=list:longest,full " Set list to show completeopt, however it will lead to malfunction for floating windows
 endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""

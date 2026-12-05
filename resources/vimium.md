@@ -30,7 +30,7 @@ gE                  # 编辑当前 URL 并在新选项卡中打开
 yy                  # 拷贝当前页面的 URL 到剪贴板
 yf                  # 拷贝某一个 URL 到剪贴板
 i                   # 输入模式，按 Esc 键回到命令模式
-v                   # 进入预览模式，使用 p/P 粘贴，然后使用 y 来拷贝
+v                   # 进入可视模式，使用 p/P 粘贴，然后使用 y 来拷贝
 f                   # 显示当前页面上所有可点击链接，再输入相应字母在当前标签页打开
 F                   # 显示当前页面上所有可点击的链接，再输入相应字母在新标签页打开
 b                   # 在当前页打开一个书签，输入部分网址会自动搜索
@@ -84,7 +84,7 @@ yt                  # 复制当前标签页并打开
 >>                  # 将当前标签页向右移动
 K, gt               # 跳转到右边的一个标签页
 J, gT               # 跳转到左边的一个标签页
-<Alt+p>             # 固定标签栏
+<Alt+p>             # 固定标签页
 ```
 
 ## 搜索框
@@ -110,25 +110,25 @@ g: https://www.google.com/search?q=%s Google
 G: https://www.google.com/search?q=%s Google
 zh: https://www.zhihu.com/search?type=content&q=%s 知乎
 ZH: https://www.zhihu.com/search?type=content&q=%s 知乎
-tb https://s.taobao.com/search?q=%s 淘宝
-TB https://s.taobao.com/search?q=%s 淘宝
-jd https://search.jd.com/Search?keyword=%s 京东
-JD https://search.jd.com/Search?keyword=%s 京东
+tb: https://s.taobao.com/search?q=%s 淘宝
+TB: https://s.taobao.com/search?q=%s 淘宝
+jd: https://search.jd.com/Search?keyword=%s 京东
+JD: https://search.jd.com/Search?keyword=%s 京东
 bd: https://www.baidu.com/s?wd=%s 百度
 BD: https://www.baidu.com/s?wd=%s 百度
-bz https://search.bilibili.com/all?keyword=%s b站
-BZ https://search.bilibili.com/all?keyword=%s b站
-aqy https://so.iqiyi.com/so/q_%s 爱奇艺
-AQY https://so.iqiyi.com/so/q_%s 爱奇艺
-tm https://list.tmall.com/search_product.htm?q=%s 天猫
-TM https://list.tmall.com/search_product.htm?q=%s 天猫
-db https://www.douban.com/search?q=%s 豆瓣
-DB https://www.douban.com/search?q=%s 豆瓣
+bz: https://search.bilibili.com/all?keyword=%s b站
+BZ: https://search.bilibili.com/all?keyword=%s b站
+aqy: https://so.iqiyi.com/so/q_%s 爱奇艺
+AQY: https://so.iqiyi.com/so/q_%s 爱奇艺
+tm: https://list.tmall.com/search_product.htm?q=%s 天猫
+TM: https://list.tmall.com/search_product.htm?q=%s 天猫
+db: https://www.douban.com/search?q=%s 豆瓣
+DB: https://www.douban.com/search?q=%s 豆瓣
 y: https://www.youtube.com/results?search_query=%s Youtube
 Y: https://www.youtube.com/results?search_query=%s Youtube
 ```
 
-## 预览模式
+## 可视模式
 
 ```bash
 先用 / 定位，找到想要选择的字符

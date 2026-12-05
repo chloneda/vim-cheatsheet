@@ -41,7 +41,7 @@ set smartcase                   " 有一个或以上大写字母时仍大小写�
 set clipboard+=unnamed          " Vim 的默认寄存器和系统剪贴板共享
 set clipboard+=ideaput
 set history=200                 " 记录 200 条历史命令，默认是 20 条
-set showtabline=2               " 总是显示状态栏
+set showtabline=2               " 总是显示标签栏
 set laststatus=2                " 总是显示状态栏
 set paste                       " 开启粘贴的模式
 set ruler                       " 显示光标当前位置
@@ -349,12 +349,12 @@ nnoremap <Leader>ne mm`m:action GotoNextError<CR>           " 跳转下个报错
 nnoremap <Leader>pe mm`m:action GotoPreviousError<CR>       " 跳转上个报错处
 nnoremap <Leader>gs mm`m:action GotoSuperMethod<CR>         " 从子类方法跳到父类的方法
 nnoremap <Leader>gi mm`m:action GotoImplementation<CR>      " 跳转到方法实现
-nnoremap <Leader>g, mm`m:action JumpToLastChange<CR>        " 跳转到下个改动处
-nnoremap <Leader>g; mm`m:action JumpToNextChange<CR>        " 跳转到上个改动处
+nnoremap <Leader>g, mm`m:action JumpToLastChange<CR>        " 跳转到上个改动处
+nnoremap <Leader>g; mm`m:action JumpToNextChange<CR>        " 跳转到下个改动处
 nnoremap <Leader>rf mm`m:action RecentFiles<CR>             " 最近查看文件间相互跳转
 nnoremap <Leader>rF mm`m:action RecentChangedFiles<CR>      " 最近改动文件间相互跳转
-nnoremap <Leader>nw :action NextProjectWindow<CR>           " 项目之间的跳转(上一个)
-nnoremap <Leader>pw :action PreviousProjectWindow<CR>       " 项目之间的跳转(下一个)
+nnoremap <Leader>nw :action NextProjectWindow<CR>           " 项目之间的跳转(下一个)
+nnoremap <Leader>pw :action PreviousProjectWindow<CR>       " 项目之间的跳转(上一个)
 
 " 跳转，需要安装 AceJump 插件
 noremap <Leader>tj mm`m:action AceWordAction<CR>
@@ -469,7 +469,7 @@ noremap <Leader>AW :action ActivateTerminalToolWindow<CR>   " 激活终端窗口
 noremap <Leader>AF :action ActivateFavoritesToolWindow<CR>  " 激活 Favorites 的窗口
 noremap <Leader>AP :action ActivateProjectToolWindow<CR>    " 激活 Project 的窗口
 noremap <Leader>AG :action ActivateVersionControlToolWindow<CR> " 激活 Git 的窗口
-noremap <Leader>AS :action ActivateServicesToolWindow<CR>   " 激活 Git 的窗口
+noremap <Leader>AS :action ActivateServicesToolWindow<CR>   " 激活 Services 的窗口
 noremap <Leader>AB :action ViewBreakpoints<CR>              " 激活 Breakpoints 的窗口
 noremap <Leader>AR :action ActivateRestServicesToolWindow<CR> " 激活 Rest 的窗口(需要安装插件)
 nnoremap <Leader>wd :action ActivateDebugToolWindow<CR>     " 激活 Debug 的运行窗口
@@ -508,9 +508,9 @@ noremap <Leader>NP :action NewProject<CR>                   " 新建项目
 noremap <Leader>sm :action ShowPopupMenu<CR>                " 弹出菜单
 noremap <Leader>st :action SaveAsTemplate<CR>               " 保存模板
 noremap <Leader>cap :action CopyAbsolutePath<CR>            " 复制当前文件的绝对路径
-noremap <Leader>ccp :action CopyContentRootPath<CR>         " 复制当前文件名
+noremap <Leader>ccp :action CopyContentRootPath<CR>         " 复制内容根路径
 nnoremap <Leader>cv :action ChangeView<CR>                  " 改变视图
-noremap <Leader>ag :action antlr.Generate<CR>:action antlr.Generate<CR> " g4 文件生成代码(需要安装 anltr4 插件)
+noremap <Leader>ag :action antlr.Generate<CR>:action antlr.Generate<CR> " g4 文件生成代码(需要安装 antlr4 插件)
 noremap <Leader>TR :action antlr.TestRule<CR>
 noremap <Leader>bc :action ByteCodeViewer<CR>               " 显示字节码
 noremap <Leader>qq :action $TranslateTextComponent<CR>      " 快速翻译(需要安装翻译插件)
