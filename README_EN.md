@@ -1756,7 +1756,9 @@ Notation            # Meaning
 
 ## Books
 
-[Practical Vim (English)](https://www.amazon.com/Practical-Vim-Edit-Speed-Thought-ebook-dp-B018T6ZVPK/dp/B018T6ZVPK/ref=mt_other?_encoding=UTF8&me=&qid=) |  [Practical Vim (Chinese)](https://book.douban.com/subject/26967597/)
+- [Practical Vim (English)](https://www.amazon.com/Practical-Vim-Edit-Speed-Thought-ebook-dp-B018T6ZVPK/dp/B018T6ZVPK/ref=mt_other?_encoding=UTF8&me=&qid=)
+- [Practical Vim (Chinese)](https://book.douban.com/subject/26967597/)
+- [Vim command cheat sheet PDF (Chinese)](resources/vim-cheatsheet_zh-CN_v1.0.0.pdf)
 
 
 ## Vim keyboard diagram

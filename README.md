@@ -1800,7 +1800,9 @@ Ctrl+{char}         # 作为控制字符输入的 {char}；即按住 Ctrl 键再
 
 ## 相关书籍
 
-[Vim 实用技巧（英文版）](https://www.amazon.com/Practical-Vim-Edit-Speed-Thought-ebook-dp-B018T6ZVPK/dp/B018T6ZVPK/ref=mt_other?_encoding=UTF8&me=&qid=) |  [Vim 实用技巧（中文版）](https://book.douban.com/subject/26967597/)
+- [Vim 实用技巧（中文版）](https://book.douban.com/subject/26967597/)
+- [Vim 实用技巧（英文版）](https://www.amazon.com/Practical-Vim-Edit-Speed-Thought-ebook-dp-B018T6ZVPK/dp/B018T6ZVPK/ref=mt_other?_encoding=UTF8&me=&qid=)
+- [Vim 命令速查表 PDF（中文）](resources/vim-cheatsheet_zh-CN_v1.0.0.pdf)
 
 
 
