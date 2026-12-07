@@ -3,9 +3,7 @@
 </div>
 
 <p align="center">
-    <a href="./README.md">简体中文</a>
-    •
-    <a href="./README_EN.md">English</a>
+    <a href="./README.md">简体中文</a> • <a href="./README_EN.md">English</a>
 </p>
 
 <!--
@@ -28,19 +26,52 @@
 
 ## Table of contents
 
-| Basics and editing | Files and windows | Advanced features and automation | Configuration and helpers | Reference and resources |
-| :--- | :--- | :--- | :--- | :--- |
-| [Repeats](#repeats) | [Open files](#open-files) | [Macro recording](#macro-recording) | [Vim config file](#vim-config-file) | [Help information](#help-information) |
-| [Cursor motions](#cursor-motions) | [Save and exit](#save-and-exit) | [Other commands](#other-commands) | [Popular plugins](#popular-plugins) | [Fun stuff](#fun-stuff) |
-| [Insert mode](#insert-mode) | [File comparison](#file-comparison) | [Command history](#command-history) | [Vim modes](#vim-modes) | [Conventions](#conventions) |
-| [Insert mode commands](#insert-mode-commands) | [File operations](#file-operations) | [Registers](#registers) | [External commands](#external-commands) | [Key notation](#key-notation) |
-| [Autocomplete](#autocomplete) | [Buffers](#buffers) | [GUI commands](#gui-commands) | [Autocommands](#autocommands) | [Online resources](#online-resources) |
-| [Text editing](#text-editing) | [Split windows](#split-windows) | [Quickfix window](#quickfix-window) | [File encoding](#file-encoding) | [Tips](#tips) |
-| [Text objects](#text-objects) | [Tab pages](#tab-pages) | [Spell check](#spell-check) | [File encryption and decryption](#file-encryption-and-decryption) | [Books](#books) |
-| [Move text](#move-text) | [Vim marks](#vim-marks) | [Code folding](#code-folding) | [File explorer](#file-explorer) | [Vim keyboard diagram](#vim-keyboard-diagram) |
-| [Text formatting](#text-formatting) | [Visual mode](#visual-mode) | [Comment commands](#comment-commands) | | [References](#references) |
+> ⚡ Just need the most common commands? Jump to [Quick reference](#quick-reference).
+
+| Basics and editing | Files and windows | Advanced features and automation | Configuration and helpers | Reference and resources                           |
+| :--- | :--- | :--- | :--- |:--------------------------------------------------|
+| [Repeats](#repeats) | [Open files](#open-files) | [Macro recording](#macro-recording) | [Vim config file](#vim-config-file) | [Help information](#help-information)             |
+| [Cursor motions](#cursor-motions) | [Save and exit](#save-and-exit) | [Other commands](#other-commands) | [Popular plugins](#popular-plugins) | [Fun stuff](#fun-stuff)                           |
+| [Insert mode](#insert-mode) | [File comparison](#file-comparison) | [Command history](#command-history) | [Vim modes](#vim-modes) | [Conventions](#conventions)                       |
+| [Insert mode commands](#insert-mode-commands) | [File operations](#file-operations) | [Registers](#registers) | [External commands](#external-commands) | [Key notation](#key-notation)                     |
+| [Autocomplete](#autocomplete) | [Buffers](#buffers) | [GUI commands](#gui-commands) | [Autocommands](#autocommands) | [Online resources](#online-resources)             |
+| [Text editing](#text-editing) | [Split windows](#split-windows) | [Quickfix window](#quickfix-window) | [File encoding](#file-encoding) | [Tips](#tips)                                     |
+| [Text objects](#text-objects) | [Tab pages](#tab-pages) | [Spell check](#spell-check) | [File encryption and decryption](#file-encryption-and-decryption) | [Books](#books)                                   |
+| [Move text](#move-text) | [Vim marks](#vim-marks) | [Code folding](#code-folding) | [File explorer](#file-explorer) | [Vim keyboard diagram](#vim-keyboard-diagram)     |
+| [Text formatting](#text-formatting) | [Visual mode](#visual-mode) | [Comment commands](#comment-commands) | | [References](#references)                         |
 | [Copy and paste](#copy-and-paste) | [Search and replace](#search-and-replace) | | | |
-| [Undo and redo](#undo-and-redo) | | | | |
+| [Undo and redo](#undo-and-redo) | | | |                                                   |
+
+
+## Quick reference
+
+The 20 most common commands, start here; full categories in the table of contents above.
+
+```bash
+i  a  o             # insert mode (before / after cursor, new line below)
+<Esc>               # back to Normal mode
+:w  :q  :wq         # save / quit / save and quit
+:q!                 # force quit, discard changes
+h j k l             # left down up right
+w  b  e             # word motions (next start / prev start / end)
+0  ^  $             # line start / first non-blank / line end
+gg  G               # first / last line of file
+dd  yy  p           # delete line / yank line / paste
+ciw  ci(  ci"       # change word / inside parens / inside quotes
+u  Ctrl+r           # undo / redo
+.                   # repeat the last change
+/pattern  n  N      # search / next / previous match
+:%s/old/new/g       # replace in whole file
+v  V  Ctrl+v        # visual / linewise / blockwise
+:ls  :b name        # list buffers / switch by name
+:sp  :vs            # horizontal / vertical split
+Ctrl+w h/j/k/l      # move between windows
+qa  @a              # record macro a / play macro a
+:help {topic}       # get help, e.g. :help iw
+```
+
+[↑ Back to contents](#table-of-contents)
+
 
 
 ## Repeats
@@ -51,6 +82,8 @@ N{command}          # Repeat a command N times, e.g. 10k moves the cursor up 10 
 ```
 
 Tip: macros and regular expressions also help reduce repetitive operations.
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Cursor motions
@@ -139,6 +172,8 @@ gf                  # Open the file whose name is under the cursor
 
 Tip: for fast navigation within and between files, make good use of Vim **marks** and **tab pages**.
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Insert mode
 
@@ -157,6 +192,8 @@ gI                  # Enter Insert mode in column 1 of the current line
 Ctrl+[              # Exit Insert mode, same as <Esc>
 Ctrl+C              # Exit Insert mode, like <Esc> and Ctrl+[, but without checking abbreviations
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Insert mode commands
@@ -201,6 +238,8 @@ Ctrl+v U12345678    # Insert a hexadecimal Unicode character (eight hex digits)
 Ctrl+K {ch1} {ch2}  # Insert a digraph (see :h digraph), handy for symbols and some languages
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Autocomplete
 
@@ -223,6 +262,8 @@ Ctrl+X Ctrl+U       # User-defined completion ('completefunc')
 Ctrl+X Ctrl+S       # Spelling suggestions
 Ctrl+X Ctrl+O       # Omni completion ('omnifunc')
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Text editing
@@ -305,6 +346,8 @@ Ctrl+A              # Increment the number at or after the cursor
 Ctrl+X              # Decrement the number at or after the cursor
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Text objects
 
@@ -358,6 +401,8 @@ vi', vi", vi(, vi[, vi{, vi<                # Select the text inside these paire
 va', va", va(, va[, va{, va<                # Select the text inside these paired punctuation marks, including the marks
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Move text
 
@@ -379,6 +424,8 @@ For example:
 :m-2                # Move up 1 line
 :8,10m2             # Move lines 8 to 10 of the current file to below line 2
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Text formatting
@@ -405,6 +452,8 @@ J                         # Join two lines with a space in between
 gJ (g Shift+j)            # Join lines without inserting or removing spaces
 ==                        # Auto-indent the current line. Use gg=G to auto-indent the whole file
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Copy and paste
@@ -455,6 +504,8 @@ yypVr{char}         # Duplicate the line and replace every character of the copy
 "*[cmd]             # Yank to the system clipboard with [cmd], e.g. "*yy (needs a Vim with +clipboard)
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Undo and redo
 
@@ -465,6 +516,8 @@ Ctrl+r              # Redo, i.e. undo an undo (r: redo)
 :earlier {N}s       # Go back to the file as it was N seconds ago. s can be m (minutes), h (hours) or d (days)
 :later {N}s         # Go forward N seconds. s can be m (minutes), h (hours) or d (days)
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Search and replace
@@ -672,6 +725,8 @@ Vim regular expressions have four levels of magic.
 
 The levels differ in which special characters need to be escaped with a backslash (\). For example, the asterisk (*) is a special modifier in magic and very magic mode, but an ordinary character in nomagic and very nomagic mode, where it has to be written as "\*" to get its special meaning back.
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Visual mode
 
@@ -710,6 +765,8 @@ ggVG                # Select the whole file
 <Esc>               # Exit Visual mode with <Esc>
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Comment commands
 
@@ -738,6 +795,8 @@ Advanced commenting:
 :%s/^/#/g                   # Comment the whole document, this is faster
 :%s/^#//g                   # Uncomment the whole document
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Open files
@@ -769,6 +828,8 @@ vim +/string {file}       # Open the file and place the cursor on the first matc
 vim -d {file1} {file2}    # Open file1 and file2 and show the differences between them
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Save and exit
 
@@ -790,6 +851,8 @@ vim -d {file1} {file2}    # Open file1 and file2 and show the differences betwee
 ZZ                  # Write the file if it was changed and close the window, same as :x
 ZQ                  # Close the window without writing, same as :q!
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## File comparison
@@ -822,6 +885,8 @@ vim -d -o lfile rfile    # Compare two files in horizontally split windows
 :wqa[ll]                  # Write all files and quit after merging
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## File operations
 
@@ -850,6 +915,8 @@ vim -d -o lfile rfile    # Compare two files in horizontally split windows
 :f[ile] {name}      # Set the current file name to {name}
 :files              # List the buffers
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Buffers
@@ -911,6 +978,8 @@ The status indicators shown in the buffer list are:
 | ? | terminal buffer without a job: `:terminal NONE` |
 | t | show time last used and sort buffers |
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Split windows
 
@@ -967,6 +1036,8 @@ Ctrl+W >                     # Increase the width of the current window, a count
 :vert[ical] res[ize] -<N>    # Decrease the width of the current window by N columns
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Tab pages
 
@@ -998,6 +1069,8 @@ gT                  # Go to the previous tab page
 :tab help           # Open the help in a new tab page
 :h tabpage          # Help for tab pages
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Vim marks
@@ -1037,6 +1110,8 @@ ma                  # Save the current position in mark a
 :delmarks p-z       # Delete marks p to z
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## File explorer
 
@@ -1055,6 +1130,8 @@ ma                  # Save the current position in mark a
 :h[elp] netrw             # More help for the Netrw plugin
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Spell check
 
@@ -1067,6 +1144,8 @@ zg                  # Add the word under the cursor to 'spellfile'
 zug                 # Undo the last zg
 z=                  # Show spelling suggestions for the word under the cursor
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Code folding
@@ -1097,6 +1176,8 @@ zo                  # Open the fold under the cursor (o: open)
 zO                  # Open all folds under the cursor (O: Open)
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## File encryption and decryption
 
@@ -1110,6 +1191,8 @@ vim -x {file}       # Encrypt a file: enter the key twice. Note: the file must b
 ```
 
 When an encrypted file is opened, the key is asked for at the bottom left of the screen. Without the correct key, the file is shown as garbled text.
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Macro recording
@@ -1152,6 +1235,8 @@ syntax on
 
 With the two operations above, **recording and using a macro**, a Tab has been added at the start of every line!
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Other commands
 
@@ -1180,6 +1265,8 @@ Ctrl+X Ctrl+Y       # In Insert mode: scroll the window down
 /\<\d\d\d\d\>       # Search for exactly four digits
 /^\n\{3}            # Search for three consecutive empty lines
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Command history
@@ -1214,6 +1301,8 @@ q/                        # Open the command-line window on the search history
 q?                        # Open the command-line window on the search history, searching backward
 q:                        # Open the command-line window on the command history
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Registers
@@ -1250,6 +1339,8 @@ Register types:
 | Expression register | "= | The most special register. It stores an expression, which is prompted for in the command line with "=". The result is inserted at the cursor |
 | Read-only registers | ":, "., "% | ": is the last executed command line, ". is the last inserted text, "% is the name of the current file |
 | Other registers | - | - |
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Vim config file
@@ -1409,6 +1500,8 @@ nnoremap gh ^       # In Normal mode, gh moves to the first non-blank character 
 nnoremap gl $       # In Normal mode, gl moves to the end of the line instead of $
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Popular plugins
 
@@ -1445,6 +1538,8 @@ Search
 Other
 - [asyncrun.vim](https://github.com/skywind3000/asyncrun.vim): Run Async Shell Commands in Vim 8 / NeoVim and Output to the Quickfix Window.
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Vim modes
 
@@ -1457,6 +1552,8 @@ Replace mode        # Enter with R. --REPLACE-- is shown at the bottom left (r r
 Command-line mode   # Enter with :, / or ?. Nothing special is shown at the bottom left
 Ex mode             # Enter with Q. Like Command-line mode, but stays in Ex mode after each command. Leave with :vi[sual]
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## External commands
@@ -1474,6 +1571,8 @@ Ex mode             # Enter with Q. Like Command-line mode, but stays in Ex mode
 :%!prog             # Run the text through a filter program, e.g. :%!python -m json.tool to format JSON
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## GUI commands
 
@@ -1488,6 +1587,8 @@ Ex mode             # Enter with Q. Like Command-line mode, but stays in Ex mode
 :tmenu {mpath} {text}        # Define a tooltip {text} for the menu {mpath}
 :unmenu {mpath}              # Remove the menu {mpath}
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Autocommands
@@ -1533,6 +1634,8 @@ Autocommand groups:
 
 If several autocommands are defined for the same file and the same event, all of them are executed when the event occurs. Therefore it is recommended to start an autocommand group with :autocmd!, which makes sure no duplicate autocommands exist.
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Quickfix window
 
@@ -1558,6 +1661,8 @@ If several autocommands are defined for the same file and the same event, all of
 :cnew[er]           # Go to the next (newer) error list
 :cnew[er] [count]   # Go to the [count]th newer error list. An error message is given if there is none
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## File encoding
@@ -1591,6 +1696,8 @@ Common encodings in the list:
 
 > If an encoding is misdetected, the decoded text is shown as unreadable garbled characters. If the real encoding of the file is known, 'fileencodings' can be set to just that encoding, which prevents any fall-back, and the file can be reopened.
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Help information
 
@@ -1620,6 +1727,8 @@ Common encodings in the list:
 :h internal-variables   # More help on variable scopes
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Fun stuff
 
@@ -1631,6 +1740,8 @@ ea                  # Insert after a word
 [N]r<Enter>         # Replace [count] characters with a line break
 g Ctrl+G            # Word count: press g, then press Ctrl+g
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Conventions
@@ -1648,6 +1759,8 @@ g Ctrl+G            # Word count: press g, then press Ctrl+g
 {visual}            # A selected text area: press v, V or Ctrl+v to set the start, then use a motion to select up to the other end
 Ctrl+{char}         # {char} typed as a control character, i.e. with Ctrl held down. {char} can be typed in upper or lower case
 ```
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Key notation
@@ -1713,6 +1826,8 @@ Notation            # Meaning
 <A-...>             # same as <M-...>
 ```
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Online resources
 
@@ -1726,6 +1841,8 @@ Notation            # Meaning
 - Five-minute scripting tutorial: http://www.skywind.me/blog/archives/2193
 - Learn Vimscript the Hard Way: http://learnvimscriptthehardway.stevelosh.com/
 - Color schemes: https://vimcolorschemes.com/
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## Tips
@@ -1753,6 +1870,8 @@ Notation            # Meaning
 - GVim under Windows can set rop=type:directx,renmode:5 to improve the display.
 - Whenever something feels inefficient, stop and think about the right and efficient way to do it.
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Books
 
@@ -1760,10 +1879,14 @@ Notation            # Meaning
 - [Practical Vim (Chinese)](https://book.douban.com/subject/26967597/)
 - [Vim command cheat sheet PDF (Chinese)](resources/vim-cheatsheet_zh-CN_v1.0.0.pdf)
 
+[↑ Back to contents](#table-of-contents)
+
 
 ## Vim keyboard diagram
 
 ![Vim keyboard diagram](resources/vim-commands_EN.png)
+
+[↑ Back to contents](#table-of-contents)
 
 
 ## References
@@ -1775,6 +1898,8 @@ Notation            # Meaning
 - http://michael.peopleofhonoronly.com/vim/
 
 ---
+
+[↑ Back to contents](#table-of-contents)
 
 <div style="page-break-after: always;"></div>
 
